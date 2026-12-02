@@ -53,10 +53,10 @@ The Cursor manifest is [`.cursor-plugin/marketplace.json`](.cursor-plugin/market
 | Tool | What it does |
 | --- | --- |
 | `spectra_find_yields` | Ranks fixed-rate (PT), LP and MetaVault yields across networks, filtered by asset, chain, product, TVL and maturity. |
-| `spectra_get_market` | One market in full: fixed, implied, variable and LP APY, maturity, liquidity, YT leverage, addresses, volume and app links. |
-| `spectra_get_market_history` | Implied-APY or volume history for a market, with a summary. |
+| `spectra_get_market` | One market in full: fixed, implied, variable and LP APY, maturity, liquidity and TVL as the app shows them, open limit orders (best rates, depth per side), YT leverage, addresses, volume and app links. |
+| `spectra_get_market_history` | A market's implied APY, the realized APY its yield source paid, or its daily volume, with a summary. EVM and Stellar. |
 | `spectra_get_metavault` | A MetaVault's curator, strategy, live and 30-day APY, fees and allocations, or the list of MetaVaults. |
-| `spectra_get_portfolio` | A wallet's PT, YT, LP and MetaVault positions with USD values and suggested next actions. |
+| `spectra_get_portfolio` | A wallet's PT, YT, LP and MetaVault positions with USD values and suggested next actions, and its open limit orders. With `include_entry`, the APY locked on each buy, what was paid and when. |
 | `spectra_protocol_info` | Spectra concepts, risks, networks and developer resources, with links to the docs. |
 | `spectra_prepare_pt_trade` | `/mcp/trade` only. Quotes a PT buy or sell; with a receiver, also returns unsigned approval and router transactions. |
 | `spectra_prepare_redeem` | `/mcp/trade` only. Unsigned transactions to redeem a matured PT. |
