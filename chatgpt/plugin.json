@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spectra",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Live Spectra fixed rates, yield opportunities, markets, MetaVaults and wallet positions, read-only.",
   "author": {
     "name": "Perspective",
@@ -67,6 +67,12 @@
               "prompt": "What Spectra positions does 0x5e93e1193a5e297cba0856e9b3f22b6e05429b9a hold?",
               "tools_triggered": "spectra_get_portfolio",
               "expected_behavior": "Lists the wallet's Spectra positions (this public MetaVault contract on Base holds several) with USD values, maturity status and suggested next steps, without executing anything."
+            },
+            {
+              "description": "Summarize protocol activity",
+              "prompt": "What happened on Spectra this week?",
+              "tools_triggered": "spectra_get_activity",
+              "expected_behavior": "Summarizes the last 7 days of PT and YT trades, liquidity moves and redemptions with totals by action, venue and network and the most active markets, with the as_of time and without naming any wallet."
             }
           ],
           "negative": [

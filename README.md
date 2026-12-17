@@ -10,7 +10,7 @@ Spectra is a permissionless fixed-rate and yield-trading protocol. It splits int
 
 | Endpoint | URL | Tools |
 | --- | --- | --- |
-| Read-only | `https://mcp.spectra.finance/mcp` | Markets, yields, MetaVaults, portfolios, history, docs |
+| Read-only | `https://mcp.spectra.finance/mcp` | Markets, yields, MetaVaults, portfolios, history, protocol activity, docs |
 | With transaction builders | `https://mcp.spectra.finance/mcp/trade` | The above, plus unsigned PT trade and redeem transactions |
 
 Both use Streamable HTTP and need no account or API key.
@@ -57,11 +57,12 @@ The Cursor manifest is [`.cursor-plugin/marketplace.json`](.cursor-plugin/market
 | `spectra_get_market_history` | A market's implied APY, the realized APY its yield source paid, or its daily volume, with a summary. EVM and Stellar. |
 | `spectra_get_metavault` | A MetaVault's curator, strategy, live and 30-day APY, fees and allocations, or the list of MetaVaults. |
 | `spectra_get_portfolio` | A wallet's PT, YT, LP and MetaVault positions with USD values and suggested next actions, and its open limit orders. With `include_entry`, the APY locked on each buy, what was paid and when. |
+| `spectra_get_activity` | Protocol-wide activity, as Spectra's Analytics pages show it: the last 7 days of PT and YT trades, liquidity moves, mints and redemptions with totals by action, venue, network and market; limit-order book usage; MetaVault deposits and withdrawals. Rows name transactions, never wallets. |
 | `spectra_protocol_info` | Spectra concepts, risks, networks and developer resources, with links to the docs. |
-| `spectra_prepare_pt_trade` | `/mcp/trade` only. Quotes a PT buy or sell; with a receiver, also returns unsigned approval and router transactions. |
+| `spectra_prepare_pt_trade` | `/mcp/trade` only. Quotes a PT buy or sell; with a receiver, also returns unsigned approval and router transactions. On networks with limit orders, it also links the same order as a limit order in the app, where the user sets the rate and signs. |
 | `spectra_prepare_redeem` | `/mcp/trade` only. Unsigned transactions to redeem a matured PT. |
 
-Try: *"What are the best fixed yields on stablecoins on Spectra right now?"* or *"Review the Spectra positions of 0x…"*.
+Try: *"What are the best fixed yields on stablecoins on Spectra right now?"*, *"Review the Spectra positions of 0x…"* or *"What happened on Spectra this week?"*.
 
 ## Safety
 
